@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create account | BluHarbor</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/auth.css">
+</head>
+<body data-page="signup">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+</svg>
+<div class="auth">
+  <aside class="auth-side">
+    <a href="/" class="logo" aria-label="BluHarbor home"><i><svg class="icon"><use href="#i-shield"/></svg></i>BluHarbor</a>
+    <div class="pitch">
+      <h2>Your money, <em>one place</em>.</h2>
+      <p>Create a free account to compare offers from trusted US lenders and keep track of what you qualify for.</p>
+      <ul>
+        <li><svg class="icon"><use href="#i-check"/></svg>No fees to compare offers</li>
+        <li><svg class="icon"><use href="#i-lock"/></svg>Your details are encrypted and never sold</li>
+        <li><svg class="icon"><use href="#i-bolt"/></svg>See what you qualify for in minutes</li>
+      </ul>
+    </div>
+    <small>&copy; <span id="yr"></span> BluHarbor. All rights reserved.</small>
+  </aside>
+  <main class="auth-main">
+    <div class="panel-card">
+      <h1>Create your account</h1>
+      <p class="sub">It's free and takes about a minute.</p>
+      <div class="alert" id="alert" role="status" hidden></div>
+      <form id="form" novalidate>
+      <div class="field">
+        <label for="username">Full name</label>
+        <input id="username" name="username" type="text" autocomplete="name" required>
+        <span class="err" id="e-username" role="alert"></span>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+        <span class="err" id="e-email" role="alert"></span>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="input-wrap"><input id="password" name="password" type="password" autocomplete="new-password" required><button type="button" class="toggle-pw" data-toggle="password" aria-label="Show or hide password" aria-pressed="false">Show</button></div>
+        <span class="hint">8 to 72 characters. A mix of letters, numbers and symbols is stronger.</span><span class="err" id="e-password" role="alert"></span>
+      </div>
+      <div class="strength" aria-hidden="true"><i id="strengthBar"></i></div>
+      <div class="strength-label" id="strengthLabel" aria-live="polite"></div>
+      <div style="height:14px"></div>
+      <div class="field">
+        <label for="confirm">Confirm password</label>
+        <div class="input-wrap"><input id="confirm" name="confirm" type="password" autocomplete="new-password" required><button type="button" class="toggle-pw" data-toggle="confirm" aria-label="Show or hide password" aria-pressed="false">Show</button></div>
+        <span class="err" id="e-confirm" role="alert"></span>
+      </div>
+        <label class="check"><input type="checkbox" id="terms"><span>I agree to the Terms of Use and Privacy Policy.</span></label>
+        <button class="btn" id="submit" type="submit">Create account</button>
+      </form>
+      <p class="switch">Already have an account? <a href="/login">Log in</a></p>
+      <a class="back-home" href="/">&larr; Back to home</a>
+    </div>
+  </main>
+</div>
+<script>document.getElementById("yr").textContent=new Date().getFullYear()</script>
+<script src="/assets/auth.js"></script>
+</body>
+</html>

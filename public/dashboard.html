@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard | BluHarbor</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/auth.css">
+</head>
+<body data-page="dashboard">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+</svg>
+<header class="dash-top"><div class="wrap">
+  <a href="/" class="logo" aria-label="BluHarbor home"><i><svg class="icon"><use href="#i-shield"/></svg></i>BluHarbor</a>
+  <div class="who"><span id="who"></span><button class="btn btn-line" type="button" data-logout>Log out</button></div>
+</div></header>
+<main class="dash-body">
+  <div class="alert" id="alert" role="status" hidden></div>
+  <section class="welcome">
+    <h1>Welcome, <em id="hello"></em></h1>
+    <p>Your account is ready. This is your BluHarbor dashboard.</p>
+  </section>
+  <div class="grid">
+    <section class="box">
+      <h3>Account details</h3>
+      <dl>
+        <div><dt>Name</dt><dd id="d-name"></dd></div>
+        <div><dt>Email</dt><dd id="d-email"></dd></div>
+        <div><dt>Status</dt><dd><span class="pill" id="d-status"></span></dd></div>
+        <div><dt>Member since</dt><dd id="d-since"></dd></div>
+      </dl>
+    </section>
+    <section class="box">
+      <h3>Quick links</h3>
+      <div class="actions">
+        <a class="btn btn-dark" href="/#apply">See what I qualify for</a>
+        <a class="btn btn-line" href="/#rates">View current rates</a>
+        <a class="btn btn-line" href="/forgot-password">Change my password</a>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="/assets/auth.js"></script>
+</body>
+</html>
